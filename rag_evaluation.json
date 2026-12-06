@@ -1,0 +1,340 @@
+{
+  "cases": [
+    {
+      "id": "direct",
+      "question": "What replacement policy is used by LRU?",
+      "expected_sources": [
+        "labs/lab02/README.md"
+      ],
+      "kind": "direct factual",
+      "answerable": true,
+      "retrieved": [
+        {
+          "chunk_id": "chunk-05791fc6475a",
+          "source_path": "labs/lab02/README.md",
+          "score": 0.229275,
+          "text": "policy can predict random requests. - **80-20**: LRU-2 and 2Q win (e.g. 50% vs 39% at 128 frames) because they keep pages that were requested more than once. - **hot+scan**: LRU and Clock suffer from *sequential flooding* \u2014 scan pages that are read only once push the hot pages out. LRU-2 treats one-time pages as infinite distance, and 2Q keeps them in the A1 queue, so the hot set survives. Once the buffer is large enough to hold hot set + scan (128+ frames) all policies converge. - Clock \u2248 LRU everywhere: it is a cheaper approximation of LRU."
+        },
+        {
+          "chunk_id": "chunk-c5a8c9cdb076",
+          "source_path": "labs/lab02/README.md",
+          "score": 0.199698,
+          "text": "### 1. Replacement policies (`bench_buffer.py`) 1000 pages, 20,000 requests, same trace for every policy. ![hit ratio](buffer_hit_ratio.png) | hot+scan | LRU | Clock | LRU-2 | 2Q | |---|---|---|---|---| | 16 frames | 46.5% | 46.5% | 53.3% | 53.3% | | 32 frames | 53.5% | 53.5% | 66.6% | 66.6% | | 64 frames | 58.1% | 58.4% | 66.6% | 66.6% | - **uniform**: all policies are equal; hit ratio \u2248 buffer size / number of pages. No policy can predict random requests. - **80-20**: LRU-2 and 2Q win (e.g. 50% vs 39% at 128 frames) because they"
+        },
+        {
+          "chunk_id": "chunk-bb024f06a8a4",
+          "source_path": "labs/lab02/README.md",
+          "score": 0.175032,
+          "text": "# Lab 2 \u2014 Buffer Pool, Row vs Column Storage, Page Encryption This lab does **not** use PostgreSQL. It builds a tiny storage engine in Python: pages are 4 KB blocks inside plain files (`*.db`) that the scripts create and delete themselves, filled with generated data (random page requests, 200,000 fake students). | File | What it is | |---|---| | `disk_manager.py` | Reads/writes 4 KB pages in a file, counts disk reads/writes | | `replacers.py` | Replacement policies: LRU, Clock, LRU-K (K=2), 2Q | | `buffer_pool.py` | Buffer pool manager: page table, pin count, dirty flag, hit/miss | |"
+        },
+        {
+          "chunk_id": "chunk-2407453ae70d",
+          "source_path": "labs/lab08/README.md",
+          "score": 0.131572,
+          "text": "## Discussion and design limits - Which recovery pass would be unnecessary under a no-steal policy? Under force? Why do real systems still choose steal / no-force? - Why does redo replay losers' updates and CLRs instead of only winners' updates? - A checkpoint was written one second before the crash, yet redo starts far earlier. What explains that, and what would fix it? - What does `synchronous_commit = off` trade away, and which part of the model corresponds to it? - The audit trail and the WAL are both durable logs. What has to happen when one was written"
+        },
+        {
+          "chunk_id": "chunk-b206bb1bc39e",
+          "source_path": "labs/lab08/README.md",
+          "score": 0.117731,
+          "text": "## Learning outcomes By the end of the lab, students should be able to: - Explain the steal / no-force buffer policy and why it needs both undo and redo. - State the two WAL rules and show what goes wrong when the first one is broken. - Read a log and identify each record's LSN, `prevLSN`, page, before and after values, and, for a CLR, its `undoNextLSN`. - Run analysis, redo, and undo by hand: rebuild the transaction table (ATT) and dirty page table (DPT), choose the redo start point, apply the three redo skip tests, and undo losers"
+        }
+      ],
+      "prompt_chars": 3272,
+      "answer": "policy can predict random requests. [chunk-05791fc6475a] - Clock \u2248 LRU everywhere: it is a cheaper approximation of LRU. [chunk-05791fc6475a]",
+      "citations": [
+        {
+          "chunk_id": "chunk-05791fc6475a",
+          "source_path": "labs/lab02/README.md",
+          "heading": "1. Replacement policies (`bench_buffer.py`)"
+        },
+        {
+          "chunk_id": "chunk-05791fc6475a",
+          "source_path": "labs/lab02/README.md",
+          "heading": "1. Replacement policies (`bench_buffer.py`)"
+        }
+      ]
+    },
+    {
+      "id": "paraphrased",
+      "question": "How can I keep a database log safe when applying crash recovery changes?",
+      "expected_sources": [
+        "labs/lab08/README.md"
+      ],
+      "kind": "paraphrased",
+      "answerable": true,
+      "retrieved": [
+        {
+          "chunk_id": "chunk-fd282d3287ad",
+          "source_path": "labs/lab08/README.md",
+          "score": 0.266896,
+          "text": "(ATT) and dirty page table (DPT), choose the redo start point, apply the three redo skip tests, and undo losers in reverse LSN order. - Explain why CLRs make recovery safe to repeat after a crash during rollback or during recovery itself. - Describe what a fuzzy checkpoint records, what it does not do, and how checkpoint frequency trades normal-operation cost against restart time and log size. - Integrate an audit trail with the WAL, keep it tamper-evident, and reconcile it after a crash. - Write a disaster recovery plan with RPO and RTO targets for a replicated, multi-site database."
+        },
+        {
+          "chunk_id": "chunk-79a132425251",
+          "source_path": "labs/lab08/README.md",
+          "score": 0.221317,
+          "text": "# Lab 8 - Crash Recovery with ARIES Week 8 covers crash recovery. Students trace a small ARIES implementation with write-ahead logging (WAL), audit logging, fuzzy checkpoints, and the analysis, redo, and undo restart phases. They crash it on purpose in several ways, measure how checkpoint frequency changes restart work, and compare the model with PostgreSQL's real WAL and checkpointer. The lab ends with a disaster recovery plan for a distributed database, because a single-node restart algorithm does not protect against losing a disk, a node, or a whole site."
+        },
+        {
+          "chunk_id": "chunk-6ce93baa7661",
+          "source_path": "labs/lab08/README.md",
+          "score": 0.186493,
+          "text": "## What survives a crash `MiniARIES.crash()` keeps exactly what a real disk would keep: | Survives | Lost | |---|---| | data pages on disk, each with its `page_lsn` | the buffer pool and every dirty page in it | | the stable log, records `1 .. flushed_lsn` | the unflushed log tail | | the master record (`master_lsn`) | the transaction table and the dirty page table | | the audit trail | crash points and other in-memory flags |"
+        },
+        {
+          "chunk_id": "chunk-99cd8a969a05",
+          "source_path": "labs/lab08/README.md",
+          "score": 0.168653,
+          "text": "## Disaster recovery for a distributed database ARIES recovers one node from its own disk and log. It cannot help when that disk is destroyed, when a site loses power for a day, or when an operator drops a table and the drop is faithfully replicated. [disaster_recovery_plan.md](disaster_recovery_plan.md) is a worked plan for a three-node PostgreSQL deployment across two sites with base backups and WAL archived to object storage. Read it after the crash scenarios; it reuses the same ideas at a larger scale: WAL shipping is redo on another machine, point-in-time recovery is redo that stops at a chosen LSN"
+        },
+        {
+          "chunk_id": "chunk-d028c074093a",
+          "source_path": "labs/lab05/README.md",
+          "score": 0.167092,
+          "text": "## Part 1 \u2014 Use the ORM and keep queries safe Start with `orm_demo.py`. The `Customer` and `Order` Python classes describe two database tables, including the foreign key from each order to its customer. SQLAlchemy uses those mappings to build and run queries. The `seed()` function creates the two tables if needed and adds a few sample customers and orders when the customer table is empty. The demo then sends requests through `QueryService`: - A `viewer` can look up a customer. - An `analyst` can also run a report for orders above a minimum amount. - An `admin` can read,"
+        }
+      ],
+      "prompt_chars": 3299,
+      "answer": "- Explain why CLRs make recovery safe to repeat after a crash during rollback or during recovery itself. [chunk-fd282d3287ad] - Write a disaster recovery plan with RPO and RTO targets for a replicated, multi-site database. [chunk-fd282d3287ad]",
+      "citations": [
+        {
+          "chunk_id": "chunk-fd282d3287ad",
+          "source_path": "labs/lab08/README.md",
+          "heading": "Learning outcomes"
+        },
+        {
+          "chunk_id": "chunk-fd282d3287ad",
+          "source_path": "labs/lab08/README.md",
+          "heading": "Learning outcomes"
+        }
+      ]
+    },
+    {
+      "id": "two_passages",
+      "question": "How are buffer pool pages treated differently in row-oriented and column-oriented storage?",
+      "expected_sources": [
+        "labs/lab02/README.md"
+      ],
+      "kind": "requires two passages",
+      "answerable": true,
+      "retrieved": [
+        {
+          "chunk_id": "chunk-5e1f8af6014e",
+          "source_path": "labs/lab02/README.md",
+          "score": 0.372294,
+          "text": "Clock, LRU-K (K=2), 2Q | | `buffer_pool.py` | Buffer pool manager: page table, pin count, dirty flag, hit/miss | | `row_store.py` | Row-oriented storage (NSM) | | `column_store.py` | Column-oriented storage (DSM) + `convert_row_to_column` | | `crypto_disk.py` | Disk manager that encrypts each page with AES-256-GCM | | `test_buffer.py` | Sanity checks for the buffer pool and every replacer | | `bench_buffer.py` | Hit ratio per policy \u00d7 buffer size \u00d7 workload | | `bench_storage.py` | Row vs column: `AVG(gpa)` and point lookups | | `bench_encryption.py` | Plain vs encrypted storage per buffer size |"
+        },
+        {
+          "chunk_id": "chunk-bb024f06a8a4",
+          "source_path": "labs/lab02/README.md",
+          "score": 0.196625,
+          "text": "# Lab 2 \u2014 Buffer Pool, Row vs Column Storage, Page Encryption This lab does **not** use PostgreSQL. It builds a tiny storage engine in Python: pages are 4 KB blocks inside plain files (`*.db`) that the scripts create and delete themselves, filled with generated data (random page requests, 200,000 fake students). | File | What it is | |---|---| | `disk_manager.py` | Reads/writes 4 KB pages in a file, counts disk reads/writes | | `replacers.py` | Replacement policies: LRU, Clock, LRU-K (K=2), 2Q | | `buffer_pool.py` | Buffer pool manager: page table, pin count, dirty flag, hit/miss | |"
+        },
+        {
+          "chunk_id": "chunk-0e64dfbd2e65",
+          "source_path": "labs/lab02/README.md",
+          "score": 0.161588,
+          "text": "### 2. Row vs column storage (`bench_storage.py`) 200,000 rows `(id int, name char(20), gpa float)`, cold 64-frame buffer before each query. | Query | Row (NSM) | Column (DSM) | |---|---|---| | `AVG(gpa)` page reads | 1370 | **196** | | 1000 random full-row lookups, page reads | **946** | 2757 | | Total pages | 1370 | 1373 (id 196, name 981, gpa 196) | - A row is 28 bytes \u2192 146 rows per page. The `gpa` column alone is 4 bytes \u2192 1023 values per page, so the aggregate reads ~7\u00d7 fewer pages in the column store"
+        },
+        {
+          "chunk_id": "chunk-b50c38303c0e",
+          "source_path": "labs/lab02/README.md",
+          "score": 0.151131,
+          "text": "alone is 4 bytes \u2192 1023 values per page, so the aggregate reads ~7\u00d7 fewer pages in the column store (OLAP). - A full-row lookup needs one page in the row store but one page **per column** in the column store (tuple reconstruction), ~3\u00d7 more reads (OLTP favours rows). - Total size is almost the same: without compression, splitting by column only moves bytes around."
+        },
+        {
+          "chunk_id": "chunk-35e190137d38",
+          "source_path": "labs/lab08/README.md",
+          "score": 0.1104,
+          "text": "## How this lab fits the course Lab 7 asked which committed versions a transaction may see. Lab 8 asks what \"committed\" means when power fails: a committed change must survive, and an uncommitted change must disappear, even if the buffer pool held some pages and the disk held others. The concurrency control from Lab 7 is assumed here: the recovery model behaves as if strict two-phase locking prevents two running transactions from changing the same page. Lab 3's shared disk and object storage return in the disaster recovery plan as the place base backups and archived WAL are kept."
+        }
+      ],
+      "prompt_chars": 3204,
+      "answer": "Clock, LRU-K (K=2), 2Q | | `buffer_pool.py` | Buffer pool manager: page table, pin count, dirty flag, hit/miss | | `row_store.py` | Row-oriented storage (NSM) | | `column_store.py` | Column-oriented storage (DSM) + `convert_row_to_column` | | `crypto_disk.py` | Disk manager that encrypts each page with AES-256-GCM | | `test_buffer.py` | Sanity checks for the buffer pool and every replacer | | `bench_buffer.py` | Hit ratio per policy \u00d7 buffer size \u00d7 workload | | `bench_storage.py` | Row vs column: `AVG(gpa)` and point lookups | | `bench_encryption.py` | Plain vs encrypted storage per buffer size | [chunk-5e1f8af6014e]",
+      "citations": [
+        {
+          "chunk_id": "chunk-5e1f8af6014e",
+          "source_path": "labs/lab02/README.md",
+          "heading": "Lab 2 \u2014 Buffer Pool, Row vs Column Storage, Page Encryption"
+        }
+      ]
+    },
+    {
+      "id": "unrelated",
+      "question": "What is the exact price of a Mars rover in euros?",
+      "expected_sources": [],
+      "kind": "unrelated",
+      "answerable": false,
+      "retrieved": [
+        {
+          "chunk_id": "chunk-048be5fc6331",
+          "source_path": "labs/lab04/README.md",
+          "score": 0.214434,
+          "text": "4 KB page write**, about 65\u00d7 more bytes, unless a buffer pool batches them. That is the reason write-heavy systems (RocksDB, Cassandra) use LSM trees, and it is not visible when the B+ tree is in RAM. - **Write amplification 2.5\u20132.8\u00d7** is the price of compaction: each record is written once at flush and again every time it moves down a level."
+        },
+        {
+          "chunk_id": "chunk-13784fd52e7c",
+          "source_path": "labs/lab06/README.md",
+          "score": 0.193212,
+          "text": "last week's data rather than today's. Correlated columns can also break an independence assumption. Statistics are estimates, not a promise of exact counts."
+        },
+        {
+          "chunk_id": "chunk-98ab3f67a157",
+          "source_path": "labs/lab05/README.md",
+          "score": 0.181202,
+          "text": "## Questions to consider - Where is the user-provided customer name bound in the ORM lookup? - Why is `:minimum` safer than formatting the report SQL with a string? - Which operator requests each row in the Volcano pipeline, and what ends the scan? - How does a Boolean mask apply the same filter to every column in a batch? - Why does the hash join still compare actual keys after choosing a bucket? - What does the benchmark verify before it reports a time, and what does it not prove?"
+        },
+        {
+          "chunk_id": "chunk-64b49fa26cdc",
+          "source_path": "labs/lab04/README.md",
+          "score": 0.164145,
+          "text": "time, so more threads cannot give more speed here. - What this lab shows is **correctness**: `test_indexes.py` runs 8 writers and 4 readers at the same time and checks that no insert is lost, no reader sees a broken node, and the tree is still a valid B+ tree at the end. In a language without a GIL, the same latching protocol is what lets readers and writers in different parts of the tree run in parallel."
+        },
+        {
+          "chunk_id": "chunk-e9718265e2df",
+          "source_path": "labs/lab08/README.md",
+          "score": 0.158381,
+          "text": "### 2. Redo: repeat history Redo starts at `redo_lsn = min(rec_lsn)` over the DPT, which can be earlier than the checkpoint. It replays every `UPDATE` **and every CLR**, for winners and losers alike, so that the database reaches the exact state it had at the crash. A record is skipped when any of these holds: 1. its page is not in the DPT (the page was clean at the crash), 2. its LSN is lower than the page's `rec_lsn` (that change was already on disk when the page became dirty again), or 3. the page's `page_lsn` on disk is already"
+        }
+      ],
+      "prompt_chars": 2437,
+      "answer": "Insufficient evidence.",
+      "citations": []
+    },
+    {
+      "id": "misleading",
+      "question": "Does Lab 5 prove that NumPy hash joins are always faster than Python dictionary joins?",
+      "expected_sources": [
+        "labs/lab05/README.md"
+      ],
+      "kind": "unsupported premise",
+      "answerable": true,
+      "retrieved": [
+        {
+          "chunk_id": "chunk-ad61bc1e5a06",
+          "source_path": "labs/lab05/README.md",
+          "score": 0.221704,
+          "text": "## Part 3 \u2014 Compare hash joins The scalar join builds a dictionary from each key on the left to its row positions, then probes that dictionary for every key on the right. The NumPy version groups left keys into hash buckets and compares each right key against the keys in its bucket. Hashing narrows the candidates; the equality check handles collisions. Every matching pair is returned, including duplicate-key combinations, as an inner join should. NumPy may use SIMD-capable CPU kernels for array comparisons, depending on the NumPy build and processor. The Python code still performs hashing, probing, and result"
+        },
+        {
+          "chunk_id": "chunk-ffa854e8de62",
+          "source_path": "labs/lab05/README.md",
+          "score": 0.197371,
+          "text": "## Check your results `test_lab05.py` compares the joins with an independent nested-loop result and checks edge cases such as empty inputs, duplicate keys, collisions, and negative keys. It also checks batch boundaries, reopening an operator, parameter binding, role checks, and transaction rollback. Run it with: ```powershell python labs\\lab05\\test_lab05.py ``` `bench_executor.py` first confirms that the row and vectorized pipelines return the same results, then prints local timings. It also compares the scalar and NumPy joins before showing timing results and NumPy's available runtime capabilities. Your timing will depend on the machine, Python, and NumPy build; one run is an observation, not"
+        },
+        {
+          "chunk_id": "chunk-fd5e082beb7f",
+          "source_path": "labs/lab06/README.md",
+          "score": 0.165,
+          "text": "## How this follows Lab 5 Lab 5 builds query operators such as Volcano iterators, vectorized scans, and joins. This lab adds the planning decision that comes before those operators run: which physical access path should produce the rows? Changing from a sequential scan to an index scan must not change the query result. The optimizer estimates work and selects a plan; the execution engine still applies the query's predicates and returns the same qualifying rows."
+        },
+        {
+          "chunk_id": "chunk-7e34906b2773",
+          "source_path": "labs/lab05/README.md",
+          "score": 0.144842,
+          "text": "## Verification and interpretation `test_lab05.py` compares joins with an independent nested-loop oracle, including duplicates, negative keys, forced collisions and empty inputs. It checks batch boundaries, reopening, malformed input, injection attempts, denied roles and transaction rollback. These database tests run on SQLite; PostgreSQL compatibility requires the optional server run. `bench_executor.py` verifies equal results before printing timings. Conversion to row/column input happens before timing; output materialization is included. One local timing per implementation is illustrative, not a rigorous benchmark. The NumPy join can be slower than Python dictionary lookup because of per-probe array overhead. Record actual timings rather than claiming a guaranteed"
+        },
+        {
+          "chunk_id": "chunk-0396857236d2",
+          "source_path": "labs/lab05/README.md",
+          "score": 0.144083,
+          "text": "can be slower than Python dictionary lookup because of per-probe array overhead. Record actual timings rather than claiming a guaranteed speedup."
+        }
+      ],
+      "prompt_chars": 3248,
+      "answer": "The premise is not supported; ng per implementation is illustrative, not a rigorous benchmark. The NumPy join can be slower than Python dictionary lookup because of per-probe array overhead. Record actual timings rather than claiming a guaranteed. [chunk-7e34906b2773]",
+      "citations": [
+        {
+          "chunk_id": "chunk-7e34906b2773",
+          "source_path": "labs/lab05/README.md",
+          "heading": "Verification and interpretation"
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "100/20": {
+      "k=2": [
+        {
+          "chunk_id": "chunk-05791fc6475a",
+          "source_path": "labs/lab02/README.md",
+          "score": 0.229275
+        },
+        {
+          "chunk_id": "chunk-c5a8c9cdb076",
+          "source_path": "labs/lab02/README.md",
+          "score": 0.199698
+        }
+      ],
+      "k=5": [
+        {
+          "chunk_id": "chunk-05791fc6475a",
+          "source_path": "labs/lab02/README.md",
+          "score": 0.229275
+        },
+        {
+          "chunk_id": "chunk-c5a8c9cdb076",
+          "source_path": "labs/lab02/README.md",
+          "score": 0.199698
+        },
+        {
+          "chunk_id": "chunk-bb024f06a8a4",
+          "source_path": "labs/lab02/README.md",
+          "score": 0.175032
+        },
+        {
+          "chunk_id": "chunk-2407453ae70d",
+          "source_path": "labs/lab08/README.md",
+          "score": 0.131572
+        },
+        {
+          "chunk_id": "chunk-b206bb1bc39e",
+          "source_path": "labs/lab08/README.md",
+          "score": 0.117731
+        }
+      ]
+    },
+    "200/40": {
+      "k=2": [
+        {
+          "chunk_id": "chunk-f98c3effd563",
+          "source_path": "labs/lab02/README.md",
+          "score": 0.251617
+        },
+        {
+          "chunk_id": "chunk-bb024f06a8a4",
+          "source_path": "labs/lab02/README.md",
+          "score": 0.148825
+        }
+      ],
+      "k=5": [
+        {
+          "chunk_id": "chunk-f98c3effd563",
+          "source_path": "labs/lab02/README.md",
+          "score": 0.251617
+        },
+        {
+          "chunk_id": "chunk-bb024f06a8a4",
+          "source_path": "labs/lab02/README.md",
+          "score": 0.148825
+        },
+        {
+          "chunk_id": "chunk-1c7a5d953a20",
+          "source_path": "labs/lab08/README.md",
+          "score": 0.13064
+        },
+        {
+          "chunk_id": "chunk-b206bb1bc39e",
+          "source_path": "labs/lab08/README.md",
+          "score": 0.107221
+        },
+        {
+          "chunk_id": "chunk-a32b60631499",
+          "source_path": "labs/lab02/README.md",
+          "score": 0.083364
+        }
+      ]
+    }
+  }
+}

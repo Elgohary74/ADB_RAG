@@ -1,0 +1,37 @@
+[
+  {
+    "id": "direct",
+    "question": "What replacement policy is used by LRU?",
+    "expected_sources": ["labs/lab02/README.md"],
+    "kind": "direct factual",
+    "answerable": true
+  },
+  {
+    "id": "paraphrased",
+    "question": "How can I keep a database log safe when applying crash recovery changes?",
+    "expected_sources": ["labs/lab08/README.md"],
+    "kind": "paraphrased",
+    "answerable": true
+  },
+  {
+    "id": "two_passages",
+    "question": "How are buffer pool pages treated differently in row-oriented and column-oriented storage?",
+    "expected_sources": ["labs/lab02/README.md"],
+    "kind": "requires two passages",
+    "answerable": true
+  },
+  {
+    "id": "unrelated",
+    "question": "What is the exact price of a Mars rover in euros?",
+    "expected_sources": [],
+    "kind": "unrelated",
+    "answerable": false
+  },
+  {
+    "id": "misleading",
+    "question": "Does Lab 5 prove that NumPy hash joins are always faster than Python dictionary joins?",
+    "expected_sources": ["labs/lab05/README.md"],
+    "kind": "unsupported premise",
+    "answerable": true
+  }
+]
